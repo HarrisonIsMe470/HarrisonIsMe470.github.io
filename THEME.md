@@ -16,4 +16,4 @@ The shared player starts with a random selection. Press Play once to allow audio
 
 Update History is now editable in `src/data/updates.json`: store ISO dates and plain text; the component displays Day Month Year. The six entries include `10 September 2026 — 迁移至新blog框架Astro`.
 
-The welcome post, Harrison’s Journal project, and entire friend-links section were removed by request. The 11 migrated articles, asset copies, and legacy redirects remain intact. `migration/REPORT.md` describes the original migration before these edits; `scripts/verify-migration.py` reflects the current 16 content entries (11 published, 5 drafts) and reformatted history.
+The welcome post, Autumn’s Journal project, and entire friend-links section were removed by request. The 11 migrated articles, asset copies, and legacy redirects remain intact. `migration/REPORT.md` describes the original migration before these edits; `scripts/verify-migration.py` reflects the current 16 content entries (11 published, 5 drafts) and reformatted history.

@@ -1,5 +1,5 @@
 {
-  "name": "harrison-astro",
+  "name": "autumn-astro",
   "type": "module",
   "version": "0.0.1",
   "engines": {
@@ -9,7 +9,8 @@
     "dev": "astro dev",
     "build": "astro build",
     "preview": "astro preview",
-    "astro": "astro"
+    "astro": "astro",
+    "check:visitors": "tsc -p tsconfig.visitors.json"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.0.0",
@@ -19,10 +20,15 @@
     "@fontsource-variable/oswald": "^5.3.0",
     "@waline/client": "^3.15.2",
     "astro": "^7.3.1",
+    "d3-geo": "^3.1.1",
     "katex": "^0.18.7",
     "sharp": "^0.35.0"
   },
   "allowScripts": {
     "esbuild": true
+  },
+  "devDependencies": {
+    "@types/d3-geo": "^3.1.1",
+    "typescript": "^7.0.2"
   }
 }

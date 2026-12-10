@@ -4,7 +4,7 @@ Old repository:
 `git@github.com:HarrisonIsMe470/HarrisonIsMe470-old-blog.git`
 
 New repository:
-`git@github.com:HarrisonIsMe470/HarrisonIsMe470.github.io.git`
+`git@github.com:AutumnIsMe470/AutumnIsMe470.github.io.git`
 
 Source commit: `ea1ba1abb8733b2cd81798a77ece90e4b1876e8f`
 

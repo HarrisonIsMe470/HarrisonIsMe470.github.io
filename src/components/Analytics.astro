@@ -1,8 +1,12 @@
 ---
-import { analyticsURL } from '../lib/services';
+import { analyticsURL, visitorAPI } from '../lib/services';
 ---
-{import.meta.env.PROD && analyticsURL && <span hidden data-analytics-endpoint={`${analyticsURL}/count`}></span>}
+{import.meta.env.PROD && visitorAPI && <span hidden data-visitor-api={visitorAPI}></span>}
+{import.meta.env.PROD && !visitorAPI && analyticsURL && <span hidden data-analytics-endpoint={`${analyticsURL}/count`}></span>}
 <script>
+  import { startTracking } from '../lib/visitor-tracker.mjs';
+  const visitorEndpoint = document.querySelector<HTMLElement>('[data-visitor-api]')?.dataset.visitorApi;
+  if (visitorEndpoint) startTracking(visitorEndpoint);
   const endpoint = document.querySelector<HTMLElement>('[data-analytics-endpoint]')?.dataset.analyticsEndpoint;
   if (endpoint) {
     let lastPath = '';

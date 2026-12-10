@@ -1,7 +1,7 @@
-# Harrison’s Universe
+# Autumn’s Universe
 
 A static Astro blog for **https://chino520.xyz**, deployed from
-`HarrisonIsMe470/HarrisonIsMe470.github.io` with GitHub Actions.
+`AutumnIsMe470/AutumnIsMe470.github.io` with GitHub Actions.
 
 ## Design and technology choices
 
@@ -22,7 +22,9 @@ The initial site reused the starter dependencies. Content migration adds KaTeX f
 | `sharp` | Existing local image processing used by Astro. |
 | `katex` | Renders the recovered LaTeX formulas without restoring the old theme runtime. |
 | Waline | Threaded comments, accounts, and article reactions via the configured Vercel server. |
-| GoatCounter | Hosted visitor collection and an embedded live chart; no local database, API token, chart dependency, or scheduled rebuild needed. |
+| Vercel + Neon analytics | Public page-view dashboard, IP deduplication, and country map; separate server-side database and secrets. |
+| `d3-geo` | Local SVG world-map projection using Natural Earth boundaries. |
+| GoatCounter | Optional legacy analytics fallback when the new analytics API is not configured. |
 
 Astro’s [GitHub Pages guide](https://docs.astro.build/en/guides/deploy/github/),
 [Content Collections guide](https://docs.astro.build/en/guides/content-collections/),
@@ -55,7 +57,7 @@ npm run preview
 
 `npm run build` creates `dist/`; preview serves the production build. Restart the
 dev server after changing `.env`. Rebuild before previewing configuration changes.
-GoatCounter tracking only loads in production builds and normally ignores localhost.
+Visitor tracking only loads in production builds. The new analytics collector uses the configured separate API; the legacy GoatCounter tracker normally ignores localhost.
 
 ## Project map
 
@@ -289,8 +291,8 @@ Settings → Environment Variables** 中为 Production 设置：
 | `SMTP_USER` | `haochen.qiu.cs@gmail.com` |
 | `SMTP_PASS` | 由账户本人私下填写 Google 生成的应用专用密码，不是 Gmail 登录密码。 |
 | `SENDER_EMAIL` | `haochen.qiu.cs@gmail.com` |
-| `SENDER_NAME` | `Harrison’s Universe` |
-| `SITE_NAME` | `Harrison’s Universe` |
+| `SENDER_NAME` | `Autumn’s Universe` |
+| `SITE_NAME` | `Autumn’s Universe` |
 | `SITE_URL` | `https://chino520.xyz` |
 | `LOGIN` | `force`，用于服务端强制登录后评论。 |
 
@@ -335,31 +337,57 @@ npm run build
 刷新隐藏 07；故事在另一浏览器可读取并编辑；移动端与减少动态效果表现。
 本次对话未替用户完成 Vercel 邮件配置、独立故事 API 上线或确认最新代码已部署。
 
-## Daily visitor statistics: GoatCounter setup
+## Public visitor analytics: Vercel + Neon
 
-1. Create a hosted site at https://www.goatcounter.com for `chino520.xyz`.
-2. Put its **site code only** in `PUBLIC_GOATCOUNTER_CODE` (for example,
-   `my-journal` for `https://my-journal.goatcounter.com`). Add it to both `.env`
-   and the repository’s Actions Variables. Do not enter a URL or an API key.
-3. In GoatCounter settings, make **Dashboard viewable by → Everyone** so all
-   readers can see the statistics. This intentionally publishes your aggregate
-   analytics dashboard, including the breakdowns it displays.
-4. Under **Sites that can embed GoatCounter**, allow `https://chino520.xyz`.
-   For local preview also allow the exact local origin, such as `http://localhost:4321`.
-5. Save and redeploy. Production pages load GoatCounter’s tracking script; `/stats/`
-   embeds the live public dashboard with its daily visitor chart and date controls.
-   The chart updates from GoatCounter without rebuilding this site.
-6. Visit the deployed site with tracking allowed, then check `/stats/` after the
-   service processes the visit. Use the public dashboard link if framing or scripts
-   are blocked. Verify the chart in a signed-out browser, not just your owner session.
+`/stats/` now provides a public dashboard with daily page-view/IP trends, a daily data
+ table and CSV export, page rankings, device distribution, a weekday/hour heatmap,
+ and an interactive country map with rankings. The interface follows the site's
+ dark/light theme and supports mobile screens and keyboard navigation.
 
-No analytics API token is needed or exposed. Do not put private dashboard access
-tokens into iframe URLs. Without a site code the page displays an empty state,
-not invented statistics. GoatCounter uses cookie-free session estimates; visitors
-and pageviews are different metrics and daily unique counts should not be treated
-as a count of distinct people over a month. Ad blockers can undercount visits.
-See [session semantics](https://www.goatcounter.com/help/sessions) and
-[privacy information](https://www.goatcounter.com/help/privacy).
+- **Frontend:** `src/components/Analytics.astro`, `src/lib/visitor-tracker.mjs`,
+  `src/pages/stats.astro`, `src/scripts/visitors.ts`, `src/styles/visitors.css`.
+- **Backend:** the independent [analytics-service](analytics-service/README.md) deploys
+  to a new Vercel project and uses Neon PostgreSQL. Waline and the story API are separate.
+- **Build setting:** `PUBLIC_ANALYTICS_API_URL` is the public service origin. Set it in
+  `.env` for local use and GitHub Actions Variables for production, then rebuild.
+- **Secrets:** `DATABASE_URL` and `ANALYTICS_SECRET` stay in the analytics Vercel project,
+  alongside `SITE_ORIGIN=https://chino520.xyz`. Follow the linked deployment guide and
+  run [schema.sql](analytics-service/schema.sql) in Neon before enabling collection.
+- **Counting:** every recorded page load/navigation is a view. Normalized IPs are
+  deduplicated using a stable server-side HMAC; original IPs are not stored in the
+  analytics tables or exposed publicly. IP counts are not people counts.
+- **Geography:** countries use the first recorded location of each IP; unknown locations
+  remain separate. Vercel provides country estimates. Map boundaries come from Natural Earth.
+- **Scope:** charts use UTC and offer 7/30/90-day and page filters. Overview cards and
+  the map stay site-wide; map/IP totals are lifetime totals. Unlisted Time Machine
+  pages are excluded. No tokens, query strings, fragments, or content are collected.
+- **Privacy and limits:** DNT/GPC and common bots are excluded. Shared networks, VPNs,
+  dynamic IPs and blockers affect counts. IP identifiers are pseudonymous and retained
+  with events for lifetime reporting; only aggregates are public.
+
+Without an API URL, the page shows an unconnected state. Empty databases show real zeros;
+errors show retry controls. No example traffic is substituted. A local fixture is available
+only through the explicit command documented in the service README.
+
+The earlier GoatCounter option is retained as a fallback: with only
+`PUBLIC_GOATCOUNTER_CODE`, it collects as before; when the new API is configured,
+the new collector replaces it. Its historical dashboard can remain linked, but
+GoatCounter's session estimates are not merged with persistent unique-IP counts.
+To expose that old dashboard, make it publicly viewable in GoatCounter settings.
+
+Validation commands:
+
+```bash
+npm ci --prefix analytics-service
+npm test --prefix analytics-service
+node --test tests/visitor-tracker.test.mjs
+npm run check:visitors
+npm run build
+```
+
+Local tests exercise real PostgreSQL semantics through PGlite without using production
+credentials. Production collection still requires the separate Vercel/Neon setup and
+GitHub Pages rebuild; a passing local build alone does not establish live collection.
 
 ## Maintain About and Projects
 
@@ -442,12 +470,12 @@ branch that contains only Astro source files.
 
 One-time repository setup:
 
-1. Open https://github.com/HarrisonIsMe470/HarrisonIsMe470.github.io/settings/pages.
+1. Open https://github.com/AutumnIsMe470/AutumnIsMe470.github.io/settings/pages.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
 3. Set/retain **Custom domain → chino520.xyz**, save, and enable **Enforce HTTPS**
    when available. A certificate can take time to provision.
 4. Add the service variables described above. Waline has a default server URL;
-   visitor charts require a GoatCounter code, and Time Machine needs a deployed
+   visitor charts require the analytics API setup, and Time Machine needs a deployed
    story API URL. Configure private Waline/SMTP settings separately in Vercel.
 5. Commit the source changes and workflow, then push `main`. Alternatively, run
    **Actions → Deploy Astro to GitHub Pages → Run workflow** after the workflow
@@ -469,8 +497,8 @@ Public DNS on 2026-09-09 already returned all four correct GitHub Pages A record
 185.199.111.153
 ```
 
-Preserve these records (or a supported ALIAS/ANAME to `HarrisonIsMe470.github.io`).
-If using `www`, add `www CNAME HarrisonIsMe470.github.io`. Refer to
+Preserve these records (or a supported ALIAS/ANAME to `AutumnIsMe470.github.io`).
+If using `www`, add `www CNAME AutumnIsMe470.github.io`. Refer to
 [GitHub’s custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 for optional IPv6 records and domain verification. Check with:
 

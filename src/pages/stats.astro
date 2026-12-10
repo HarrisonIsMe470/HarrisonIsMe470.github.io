@@ -1,7 +1,46 @@
 ---
 import Page from '../layouts/Page.astro';
-import { analyticsURL } from '../lib/services';
+import { visitorAPI, analyticsURL } from '../lib/services';
+import '../styles/visitors.css';
 ---
-<Page title="Visitors · Harrison’s Universe" description="Daily visits and visitor trends for Harrison’s Universe."><p class="eyebrow">People stopping by</p><h1>Visitor statistics<span class="accent">.</span></h1><p class="lede">A small window into how this journal is growing.</p>
-<section><h2>Daily visitors & trends</h2>{analyticsURL ? <><p>The live chart below shows visitor activity collected by GoatCounter. Use its date controls to explore the trend over time.</p><iframe class="stats-frame" src={analyticsURL} title="GoatCounter daily visitor statistics and trend chart" loading="lazy" referrerpolicy="strict-origin-when-cross-origin"></iframe><p>If the chart doesn’t load, <a href={analyticsURL}>open the visitor dashboard ↗</a>.</p></> : <div class="notice"><h3>No visitor data yet</h3><p>The visitor chart will appear here once analytics is connected. No sample counts are shown.</p></div>}</section>
-<section class="about-section"><h2>About these numbers</h2><p>This site uses GoatCounter when analytics is enabled. It counts visits without tracking cookies. Visitor counts are estimates, and blockers can prevent a visit from being counted. The public dashboard contains aggregate statistics, not a list of readers.</p><p><a href="https://www.goatcounter.com/help/privacy">GoatCounter’s privacy policy ↗</a></p></section></Page>
+<Page title="Visitors · Autumn’s Universe" description="Explore the pages, patterns, and places that make up this little universe.">
+  <section class="visitor-dashboard" data-visitors data-api={visitorAPI}>
+    <div class="visitor-heading"><div><p class="eyebrow">06 / A world of visitors</p><h1>Every visit.<br /><span class="accent">A little connection.</span></h1></div><span class="visitor-badge">Public observatory <span aria-hidden="true">↗</span></span></div>
+    <p class="lede">A shared view of this corner of the internet. Explore what people read, when they stop by, and where in the world they connect from.</p>
+    <div class="visitor-status" role="status" data-status>{visitorAPI ? 'Connecting to the observatory…' : 'The observatory is ready. Live statistics will appear when the analytics service is connected.'}</div>
+    <button type="button" data-retry hidden>Try again ↻</button>
+    <noscript><p>Enable JavaScript to load the public statistics and interactive map.</p></noscript>
+    <div class="visitor-kpis" aria-label="All-time overview">
+      <article><span>Views today · UTC</span><strong data-today>—</strong><small>Every recorded page load</small></article>
+      <article><span>All-time page views</span><strong data-total>—</strong><small data-since>Since collection began</small></article>
+      <article><span>All-time unique IPs</span><strong data-ips>—</strong><small>Distinct network addresses, not people</small></article>
+      <article><span>Countries & territories</span><strong data-countries>—</strong><small>Based on the first visit of each IP</small></article>
+    </div>
+    <div class="visitor-controls">
+      <div class="range-buttons" role="group" aria-label="Date range">{[7,30,90].map(days => <button type="button" data-days={days} aria-pressed={days===30} disabled={!visitorAPI}>{days} days</button>)}</div>
+      <label>Page <select data-page disabled={!visitorAPI}><option value="">All pages</option></select></label>
+      <button type="button" class="visitor-export" data-export disabled>Export daily CSV ↓</button>
+    </div>
+    <div class="visitor-grid">
+      <section class="visitor-panel visitor-wide" aria-labelledby="trend-title">
+        <div class="panel-heading"><div><p class="eyebrow">The rhythm</p><h2 id="trend-title">Visits over time</h2></div><p data-period>Daily page views and distinct IPs · UTC</p></div>
+        <div class="chart-key"><span><i class="key-gold"></i>Page views</span><span><i class="key-teal"></i>Unique IPs per day</span></div>
+        <div data-trend class="trend-chart chart-placeholder">{visitorAPI ? 'Loading daily activity…' : 'No data connected yet'}</div>
+        <p data-trend-detail class="chart-detail" aria-live="polite">Focus or hover over a day to explore its activity.</p>
+        <details class="chart-table"><summary>View daily data as a table</summary><div class="table-scroll"><table><caption class="sr-only">Daily activity, UTC</caption><thead><tr><th scope="col">Date</th><th scope="col">Page views</th><th scope="col">Unique IPs</th></tr></thead><tbody data-daily-table></tbody></table></div></details>
+      </section>
+      <section class="visitor-panel visitor-wide" aria-labelledby="world-title">
+        <div class="panel-heading"><div><p class="eyebrow">Across the globe</p><h2 id="world-title">One small world</h2></div><span class="scope-label">All time · all pages</span></div>
+        <p class="panel-description">Distinct IPs by their country on first visit. Select a country to explore its count.</p>
+        <div class="world-layout"><div><div data-map class="world-map"></div><div class="map-legend"><span>No recorded IPs</span><span class="map-scale"></span><span>More IPs</span></div><p data-map-detail class="chart-detail" aria-live="polite">Select a country on the map or in the list.</p></div><div class="country-ranking"><h3>Countries & territories</h3><ol data-country-list><li>No recorded countries yet.</li></ol></div></div>
+        <p class="chart-note" data-unknown>Unknown locations are kept separate. Small territories may appear only in the list.</p>
+        <p class="chart-note">Map: <a href="https://www.naturalearthdata.com/about/terms-of-use/">Natural Earth</a>. Geography is approximate; no precise locations or IP addresses are published.</p>
+      </section>
+      <section class="visitor-panel" aria-labelledby="pages-title"><div class="panel-heading"><div><p class="eyebrow">Worth a read</p><h2 id="pages-title">Popular pages</h2></div></div><div data-pages class="page-ranking chart-placeholder">No page activity yet.</div></section>
+      <section class="visitor-panel" aria-labelledby="devices-title"><div class="panel-heading"><div><p class="eyebrow">Ways to connect</p><h2 id="devices-title">Devices</h2></div></div><div data-devices class="device-chart chart-placeholder">No device activity yet.</div><p class="chart-note">Device category is estimated from the browser, without storing the full user-agent.</p></section>
+      <section class="visitor-panel visitor-wide" aria-labelledby="hours-title"><div class="panel-heading"><div><p class="eyebrow">Little rituals</p><h2 id="hours-title">When people stop by</h2></div><span class="scope-label">Weekday × hour · UTC</span></div><div class="heatmap-scroll"><div data-heatmap class="activity-heatmap"></div></div><p data-heatmap-detail class="chart-detail" aria-live="polite">Hover or focus on a cell to see page views in that hour.</p></section>
+    </div>
+    <section class="visitor-method"><p class="eyebrow">Behind the numbers</p><h2>Visits, not identities.</h2><p>A page view is a recorded page load or a move to another page. Unique IPs are deduplicated with a secret server-side hash; raw IPs are not stored in the analytics database or shared here. One IP can represent many people, and one person can use many IPs.</p><p>All charts use UTC. The date and page filters affect trends, popular pages, devices, and the activity grid. The overview and world map always show site-wide totals. Counts begin when collection is enabled; past traffic cannot be reconstructed.</p><p>Country estimates come from the analytics server’s network location data. VPNs, shared networks, blockers, and dynamic addresses affect the results. Known bots and browsers requesting Do Not Track or Global Privacy Control are excluded. Unlisted sections are excluded from public analytics.</p>{analyticsURL && <p>Historical statistics: <a href={analyticsURL}>GoatCounter dashboard ↗</a>. Its visit estimates are separate and are not added to IP counts.</p>}</section>
+  </section>
+</Page>
+<script>import '../scripts/visitors';</script>
