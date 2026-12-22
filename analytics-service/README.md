@@ -5,7 +5,7 @@ This independent service collects page views for the static GitHub Pages website
 ## Deploy
 
 1. Push `analytics-service/` together with the frontend changes to GitHub.
-2. In Vercel, import the same GitHub repository as a **new project**, e.g. `autumn-analytics`. Set **Root Directory** to `analytics-service`, Framework Preset to **Other**, and Node to 24. The included `vercel.json` serves `public/` and the two functions under `api/`; no Astro build runs here.
+2. In Vercel, import the same GitHub repository as a **new project**, e.g. `harrison-analytics`. Set **Root Directory** to `analytics-service`, Framework Preset to **Other**, and Node to 24. The included `vercel.json` serves `public/` and the two functions under `api/`; no Astro build runs here.
 3. Create a Neon database/branch for analytics, or use an existing database with a dedicated role. In Neon's SQL Editor, run [schema.sql](schema.sql). This adds only `analytics_*` tables; it does not modify Waline tables. Alternatively, set `DATABASE_URL` locally and run `npm ci && npm run db:setup` in this directory. `node --env-file=.env scripts/setup.mjs` supports an ignored local env file.
 4. Add these **server-only** environment variables in the new Vercel project:
 
@@ -16,7 +16,7 @@ This independent service collects page views for the static GitHub Pages website
    | `SITE_ORIGIN` | `https://chino520.xyz` (no trailing slash). |
 
 5. Deploy and make this production API accessible to website visitors. Vercel Deployment Protection must not block the production `/api/collect` and `/api/stats` endpoints.
-6. Set the GitHub repository **Actions variable** `PUBLIC_ANALYTICS_API_URL` to the new production origin, e.g. `https://autumn-analytics.vercel.app` (use the actual assigned URL). Rebuild/redeploy GitHub Pages. Do **not** put the database string or HMAC secret in any `PUBLIC_*` variable.
+6. Set the GitHub repository **Actions variable** `PUBLIC_ANALYTICS_API_URL` to the new production origin, e.g. `https://harrison-analytics.vercel.app` (use the actual assigned URL). Rebuild/redeploy GitHub Pages. Do **not** put the database string or HMAC secret in any `PUBLIC_*` variable.
 7. Open `/stats/`, visit a few public pages, then reload statistics after about a minute. Check Vercel function status without publishing request headers or secrets. Test a second network/IP, not just a second tab, to verify IP deduplication.
 
 Without a configured API, the website shows an explicit disconnected state rather than sample numbers. The repository does not contain a working production API URL or credentials. Creating these files does not provision Vercel or Neon automatically.

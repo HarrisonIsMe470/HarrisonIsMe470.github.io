@@ -1,7 +1,7 @@
-# Autumn’s Universe
+# Harrison’s Universe
 
 A static Astro blog for **https://chino520.xyz**, deployed from
-`AutumnIsMe470/AutumnIsMe470.github.io` with GitHub Actions.
+`HarrisonIsMe470/HarrisonIsMe470.github.io` with GitHub Actions.
 
 ## Design and technology choices
 
@@ -291,8 +291,8 @@ Settings → Environment Variables** 中为 Production 设置：
 | `SMTP_USER` | `haochen.qiu.cs@gmail.com` |
 | `SMTP_PASS` | 由账户本人私下填写 Google 生成的应用专用密码，不是 Gmail 登录密码。 |
 | `SENDER_EMAIL` | `haochen.qiu.cs@gmail.com` |
-| `SENDER_NAME` | `Autumn’s Universe` |
-| `SITE_NAME` | `Autumn’s Universe` |
+| `SENDER_NAME` | `Harrison’s Universe` |
+| `SITE_NAME` | `Harrison’s Universe` |
 | `SITE_URL` | `https://chino520.xyz` |
 | `LOGIN` | `force`，用于服务端强制登录后评论。 |
 
@@ -470,7 +470,7 @@ branch that contains only Astro source files.
 
 One-time repository setup:
 
-1. Open https://github.com/AutumnIsMe470/AutumnIsMe470.github.io/settings/pages.
+1. Open https://github.com/HarrisonIsMe470/HarrisonIsMe470.github.io/settings/pages.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
 3. Set/retain **Custom domain → chino520.xyz**, save, and enable **Enforce HTTPS**
    when available. A certificate can take time to provision.
@@ -497,8 +497,8 @@ Public DNS on 2026-09-09 already returned all four correct GitHub Pages A record
 185.199.111.153
 ```
 
-Preserve these records (or a supported ALIAS/ANAME to `AutumnIsMe470.github.io`).
-If using `www`, add `www CNAME AutumnIsMe470.github.io`. Refer to
+Preserve these records (or a supported ALIAS/ANAME to `HarrisonIsMe470.github.io`).
+If using `www`, add `www CNAME HarrisonIsMe470.github.io`. Refer to
 [GitHub’s custom domain instructions](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site)
 for optional IPv6 records and domain verification. Check with:
 

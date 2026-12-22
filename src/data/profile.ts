@@ -1,10 +1,10 @@
 import legacyProfile from './legacy-profile.json';
 import legacySite from './legacy-site.json';
 export const profile = {
-  name: 'Autumn',
+  name: 'Harrison',
   // Recovered old-blog avatar; the newer monogram asset is also retained.
   avatar: legacySite.avatar,
-  introduction: 'Welcome to my universe! I’m Autumn. This is where I share what I’m learning, collect my projects, and make room for the things I want to do next.',
+  introduction: 'Welcome to my universe! I’m Harrison. This is where I share what I’m learning, collect my projects, and make room for the things I want to do next.',
 };
 export interface Book { title: string; author: string; finished?: string; note?: string; url?: string; }
 // Completed books explicitly named in the old About page.
