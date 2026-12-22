@@ -82,7 +82,7 @@ export async function summary(query, days, path = '') {
 export function createHandler({ query, env = process.env }) {
   return async function handle(request) {
     const headers = { 'Content-Type': 'application/json', 'X-Content-Type-Options': 'nosniff', 'Cache-Control': 'no-store', Vary: 'Origin' };
-    const origin = env.SITE_ORIGIN || 'https://chino520.xyz';
+    const origin = env.SITE_ORIGIN || 'https://chino520.com';
     const caller = request.headers.get('origin');
     if (caller === origin) Object.assign(headers, { 'Access-Control-Allow-Origin': origin });
     const response = (status, data) => new Response(status === 204 ? null : JSON.stringify(data), { status, headers });

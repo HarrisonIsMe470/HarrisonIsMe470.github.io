@@ -6,7 +6,7 @@ import { defineConfig, fontProviders } from 'astro/config';
 
 // https://astro.build/config
 export default defineConfig({
-	site: 'https://chino520.xyz',
+	site: 'https://chino520.com',
 	output: 'static',
 	base: '/',
 	trailingSlash: 'always',

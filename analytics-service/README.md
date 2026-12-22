@@ -13,7 +13,7 @@ This independent service collects page views for the static GitHub Pages website
    | --- | --- |
    | `DATABASE_URL` | Neon PostgreSQL connection string, with TLS; keep it private. |
    | `ANALYTICS_SECRET` | A random stable secret of at least 32 characters. Generate locally with `openssl rand -hex 32`. |
-   | `SITE_ORIGIN` | `https://chino520.xyz` (no trailing slash). |
+   | `SITE_ORIGIN` | `https://chino520.com` (no trailing slash). |
 
 5. Deploy and make this production API accessible to website visitors. Vercel Deployment Protection must not block the production `/api/collect` and `/api/stats` endpoints.
 6. Set the GitHub repository **Actions variable** `PUBLIC_ANALYTICS_API_URL` to the new production origin, e.g. `https://harrison-analytics.vercel.app` (use the actual assigned URL). Rebuild/redeploy GitHub Pages. Do **not** put the database string or HMAC secret in any `PUBLIC_*` variable.

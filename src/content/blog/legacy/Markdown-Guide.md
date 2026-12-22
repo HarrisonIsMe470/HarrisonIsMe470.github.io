@@ -54,13 +54,13 @@ sourceCommit: "ea1ba1abb8733b2cd81798a77ece90e4b1876e8f"
 <blockquote>
 <p>My favorite search engine is <a href="https://www.google.com/" rel="noopener" target="_blank">Google</a>.</p>
 </blockquote>
-<pre><code class="language-Markdown">&amp;#x3C;https://chino520.xyz&amp;#x3E;
+<pre><code class="language-Markdown">&amp;#x3C;https://chino520.com&amp;#x3E;
 &amp;#x3C;chino520forever@gmail.com&amp;#x3E;
-https://chino520.xyz
-`https://chino520.xyz`
+https://chino520.com
+`https://chino520.com`
 </code></pre>
 <blockquote>
-<p><a href="https://chino520.xyz/" rel="noopener" target="_blank">https://chino520.xyz</a><br/><a href="mailto:chino520forever@gmail.com">chino520forever@gmail.com</a><br/><a href="https://chino520.xyz/" rel="noopener" target="_blank">https://chino520.xyz</a><br/><code>https://chino520.xyz</code></p>
+<p><a href="https://chino520.com/" rel="noopener" target="_blank">https://chino520.com</a><br/><a href="mailto:chino520forever@gmail.com">chino520forever@gmail.com</a><br/><a href="https://chino520.com/" rel="noopener" target="_blank">https://chino520.com</a><br/><code>https://chino520.com</code></p>
 </blockquote>
 <hr/>
 <h2 id="5-Tables"><a class="headerlink" href="#5-Tables" title="5. Tables"></a>5. Tables</h2><pre><code class="language-Markdown">| Syntax      | Description | Test Text     |

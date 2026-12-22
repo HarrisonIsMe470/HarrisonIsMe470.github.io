@@ -54,7 +54,7 @@ for article in manifest['articles']:
     image_refs += len(original.select('img'))
     assert [x['src'] for x in original.select('img')] == [x['src'] for x in rendered.select('img')]
     assert set(x['id'] for x in original.select('[id]')) <= set(x['id'] for x in rendered.select('[id]'))
-    assert doc.select_one('link[rel=canonical]')['href'] == 'https://chino520.xyz'+article['newPath']
+    assert doc.select_one('link[rel=canonical]')['href'] == 'https://chino520.com'+article['newPath']
     for tag in original.select('pre,code'): tag.decompose()
     for text in original.find_all(string=True):
         for m in re.finditer(r'\$\$([\s\S]+?)\$\$|(?<!\$)\$([^$]+?)\$(?!\$)', str(text)):
@@ -75,8 +75,8 @@ for file in build.rglob('*.html'):
         for attr in ['href','src']:
             raw = tag.get(attr)
             if not raw: continue
-            url = urlparse(urljoin('https://chino520.xyz'+current,raw))
-            if url.netloc != 'chino520.xyz' or url.scheme not in ['https','http']: continue
+            url = urlparse(urljoin('https://chino520.com'+current,raw))
+            if url.netloc != 'chino520.com' or url.scheme not in ['https','http']: continue
             path = unquote(url.path)
             target = build/path.lstrip('/')
             if target.is_dir(): target = target/'index.html'
@@ -93,7 +93,7 @@ for source,target in manifest['redirects'].items():
         assert '/About/' in (build/'404.html').read_text()
         continue
     page = parse((build/source.strip('/')/'index.html').read_text())
-    assert page.select_one('link[rel=canonical]')['href']=='https://chino520.xyz'+target
+    assert page.select_one('link[rel=canonical]')['href']=='https://chino520.com'+target
     assert page.select_one('meta[http-equiv=refresh]')
     assert 'location.hash' in page.get_text() or 'location.hash' in str(page)
 
@@ -130,7 +130,7 @@ assert len(list((root/'src/content/blog').rglob('*.md'))) + len(list((root/'src/
 assert len(list((build/'blog').glob('*/index.html')))==11, 'Published post count mismatch'
 for protected in ['astro.config.mjs','.github/workflows/deploy.yml','public/CNAME']:
     assert subprocess.check_output(['git','diff','--',protected])==b'',protected
-assert (build/'CNAME').read_text().strip()=='chino520.xyz'
+assert (build/'CNAME').read_text().strip()=='chino520.com'
 assert not issues, json.dumps(issues,ensure_ascii=False,indent=2)
 (root/'migration/formula-fixtures.json').write_text(json.dumps(formula_samples,ensure_ascii=False,indent=2)+'\n')
 print(json.dumps({'articles_found':11,'articles_migrated':11,'skipped':0,'total_content_entries':16,

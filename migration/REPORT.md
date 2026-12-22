@@ -79,7 +79,7 @@ Source commit: `ea1ba1abb8733b2cd81798a77ece90e4b1876e8f`
 - 58 个实际公式通过 KaTeX renderToString（throwOnError=true），四种分隔符配置正确。
 - 构建 HTML 中本地 href/src/锚点扫描：0 个断链；28 个静态跳转目标存在。
 - About 原文和勾选状态核对通过；未丢失原有内容条目。
-- Astro config、GitHub Actions workflow、public/CNAME 与迁移前一致，dist/CNAME 仍为 chino520.xyz。
+- Astro config、GitHub Actions workflow、public/CNAME 与迁移前一致，dist/CNAME 仍为 chino520.com。
 - 本地生产预览的 100 个页面/旧跳转/资源 URL 返回 HTTP 200（按浏览器使用的 URL 路径编码检查）。
 - 未修改 remote、Git 历史或仓库设置，未执行 commit/push/deploy。
 

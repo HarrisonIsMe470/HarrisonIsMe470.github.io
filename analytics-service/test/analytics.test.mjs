@@ -6,7 +6,7 @@ import { PGlite } from '@electric-sql/pglite';
 import { createHandler, identity, normalizePath } from '../lib/analytics.mjs';
 
 let db, handle;
-const env = { DATABASE_URL: 'test', ANALYTICS_SECRET: 'test-secret-that-is-at-least-32-characters', SITE_ORIGIN: 'https://chino520.xyz', VERCEL: '1' };
+const env = { DATABASE_URL: 'test', ANALYTICS_SECRET: 'test-secret-that-is-at-least-32-characters', SITE_ORIGIN: 'https://chino520.com', VERCEL: '1' };
 const agent = 'Mozilla/5.0 (Macintosh; Intel Mac OS X) AppleWebKit Safari/605.1.15';
 const collect = (body = {}, extra = {}) => handle(new Request('https://analytics.test/api/collect', {
   method: 'POST', headers: { origin: env.SITE_ORIGIN, 'content-type':'application/json', 'user-agent':agent, 'x-vercel-forwarded-for':'203.0.113.8', 'x-vercel-ip-country':'AU', ...extra },

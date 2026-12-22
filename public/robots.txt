@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://chino520.xyz/sitemap-index.xml
+Sitemap: https://chino520.com/sitemap-index.xml

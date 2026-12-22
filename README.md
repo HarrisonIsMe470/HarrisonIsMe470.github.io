@@ -1,6 +1,6 @@
 # Harrison’s Universe
 
-A static Astro blog for **https://chino520.xyz**, deployed from
+A static Astro blog for **https://chino520.com**, deployed from
 `HarrisonIsMe470/HarrisonIsMe470.github.io` with GitHub Actions.
 
 ## Design and technology choices
@@ -264,8 +264,8 @@ Astro 页面导航都会静默重置；数字输入支持 Backspace，并忽略�
 
 故事服务仍需独立部署，不能由 GitHub Pages 静态文件保存数据。配置及运行方式见
 [backend/README.md](backend/README.md)：使用 Node 24、持久化 SQLite 数据库、HTTPS
-反向代理，设置 `DATABASE_PATH`、`SITE_ORIGIN=https://chino520.xyz`、`NODE_ENV=production`
-和可选 `PORT`。`api.chino520.xyz` 只是文档中的部署示例，不代表已部署。
+反向代理，设置 `DATABASE_PATH`、`SITE_ORIGIN=https://chino520.com`、`NODE_ENV=production`
+和可选 `PORT`。`api.chino520.com` 只是文档中的部署示例，不代表已部署。
 将实际 API 地址写入网站的 `PUBLIC_API_URL` 后重新构建。Waline 服务不负责保存这些故事。
 
 旧自建服务保留 `/auth/*`、`/comments`、`/comments/:id`、`/reactions` 接口及已有数据库：
@@ -293,7 +293,7 @@ Settings → Environment Variables** 中为 Production 设置：
 | `SENDER_EMAIL` | `haochen.qiu.cs@gmail.com` |
 | `SENDER_NAME` | `Harrison’s Universe` |
 | `SITE_NAME` | `Harrison’s Universe` |
-| `SITE_URL` | `https://chino520.xyz` |
+| `SITE_URL` | `https://chino520.com` |
 | `LOGIN` | `force`，用于服务端强制登录后评论。 |
 
 保存后重新部署 **Waline**，再用已注册邮箱测试找回密码并检查垃圾邮件。
@@ -351,7 +351,7 @@ npm run build
 - **Build setting:** `PUBLIC_ANALYTICS_API_URL` is the public service origin. Set it in
   `.env` for local use and GitHub Actions Variables for production, then rebuild.
 - **Secrets:** `DATABASE_URL` and `ANALYTICS_SECRET` stay in the analytics Vercel project,
-  alongside `SITE_ORIGIN=https://chino520.xyz`. Follow the linked deployment guide and
+  alongside `SITE_ORIGIN=https://chino520.com`. Follow the linked deployment guide and
   run [schema.sql](analytics-service/schema.sql) in Neon before enabling collection.
 - **Counting:** every recorded page load/navigation is a view. Normalized IPs are
   deduplicated using a stable server-side HMAC; original IPs are not stored in the
@@ -428,7 +428,7 @@ Add objects to `projects` in `src/data/projects.ts`. Required fields are `name`,
    import { defineConfig } from 'astro/config';
 
    export default defineConfig({
-     site: 'https://chino520.xyz',
+     site: 'https://chino520.com',
      output: 'static',
      base: '/',
      trailingSlash: 'always',
@@ -451,11 +451,11 @@ Add objects to `projects` in `src/data/projects.ts`. Required fields are `name`,
 ## GitHub Pages deployment and custom domain
 
 The repository is a **user site**, so `base` is `/`, not the repository name.
-`astro.config.mjs` sets `site: 'https://chino520.xyz'`, static output, and trailing
+`astro.config.mjs` sets `site: 'https://chino520.com'`, static output, and trailing
 slashes. Canonical URLs, RSS, sitemap, and internal links match this arrangement.
 
 The prior local project had no `.github/workflows/` and used `example.com` for
-`site`. On 2026-09-09, a public HTTPS request to `chino520.xyz` returned **200**
+`site`. On 2026-09-09, a public HTTPS request to `chino520.com` returned **200**
 from GitHub Pages, but its HTML was a Jekyll-generated repository landing page,
 not the Astro app. This supports the diagnosis that the published source was
 being rendered by the default Pages build rather than deploying Astro’s output.
@@ -472,7 +472,7 @@ One-time repository setup:
 
 1. Open https://github.com/HarrisonIsMe470/HarrisonIsMe470.github.io/settings/pages.
 2. Under **Build and deployment → Source**, select **GitHub Actions**.
-3. Set/retain **Custom domain → chino520.xyz**, save, and enable **Enforce HTTPS**
+3. Set/retain **Custom domain → chino520.com**, save, and enable **Enforce HTTPS**
    when available. A certificate can take time to provision.
 4. Add the service variables described above. Waline has a default server URL;
    visitor charts require the analytics API setup, and Time Machine needs a deployed
@@ -482,9 +482,9 @@ One-time repository setup:
    has been pushed. The `github-pages` environment may require approval if you
    have configured environment protection rules.
 6. Wait for both build and deploy jobs to succeed. Verify the homepage and a direct
-   published post URL from `https://chino520.xyz/blog/`.
+   published post URL from `https://chino520.com/blog/`.
 
-`public/CNAME` contains `chino520.xyz` and Astro copies it to `dist/CNAME`. This
+`public/CNAME` contains `chino520.com` and Astro copies it to `dist/CNAME`. This
 preserves the domain in build artifacts. **For a custom Actions workflow, GitHub
 Pages uses the domain in repository settings; CNAME alone does not configure it.**
 
@@ -503,8 +503,8 @@ If using `www`, add `www CNAME HarrisonIsMe470.github.io`. Refer to
 for optional IPv6 records and domain verification. Check with:
 
 ```bash
-dig +short chino520.xyz A
-curl -I https://chino520.xyz
+dig +short chino520.com A
+curl -I https://chino520.com
 ```
 
 The historical domain checks above do not verify the latest source deployment.
@@ -619,7 +619,7 @@ npm run preview
 默认开发地址为 `http://localhost:4321`；具体以命令输出为准。
 迁移完成后照旧提交源文件和 `package-lock.json`，push 到 `main`，由已有
 **Deploy Astro to GitHub Pages** workflow 构建并部署 `dist/`。
-Pages 的 Source 仍应为 **GitHub Actions**，Custom domain 仍为 `chino520.xyz`。
+Pages 的 Source 仍应为 **GitHub Actions**，Custom domain 仍为 `chino520.com`。
 迁移没有更改 workflow、Astro 的 site/base、CNAME、remote 或 Git 历史。
 
 ### 旧 URL 与迁移验证
